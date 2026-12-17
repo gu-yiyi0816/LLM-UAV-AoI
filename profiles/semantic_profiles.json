@@ -1,0 +1,46 @@
+{
+  "model": "Qwen2.5-7B-Instruct (4-bit, mlx-community/Qwen2.5-7B-Instruct-4bit), greedy decoding",
+  "prompt": "prompt.txt",
+  "profiles": {
+    "default": {
+      "urgency_weight": 2.0,
+      "over_threshold_weight": 3.0,
+      "backlog_weight": 1.5,
+      "distance_weight": 1.0,
+      "collect_weight": 1.0,
+      "energy_distance_weight": 0.5
+    },
+    "emergency_heavy": {
+      "urgency_weight": 4.0,
+      "over_threshold_weight": 4.0,
+      "backlog_weight": 0.5,
+      "distance_weight": 0.5,
+      "collect_weight": 0.5,
+      "energy_distance_weight": 0.5
+    },
+    "backlog_heavy": {
+      "urgency_weight": 1.0,
+      "over_threshold_weight": 1.0,
+      "backlog_weight": 4.0,
+      "distance_weight": 1.0,
+      "collect_weight": 1.0,
+      "energy_distance_weight": 0.5
+    },
+    "collection_heavy": {
+      "urgency_weight": 1.0,
+      "over_threshold_weight": 1.0,
+      "backlog_weight": 1.0,
+      "distance_weight": 1.0,
+      "collect_weight": 4.0,
+      "energy_distance_weight": 0.5
+    },
+    "energy_saving": {
+      "urgency_weight": 1.0,
+      "over_threshold_weight": 1.0,
+      "backlog_weight": 1.0,
+      "distance_weight": 0.5,
+      "collect_weight": 1.0,
+      "energy_distance_weight": 2.0
+    }
+  }
+}

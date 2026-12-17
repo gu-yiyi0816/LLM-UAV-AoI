@@ -1,0 +1,82 @@
+# Evaluates all schemes on a new machine, compares the results with those of the paper, draws the figures, and runs a
+# short training. Started by hand from the Actions page.
+name: Reproduce the results
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment: [fleet, threshold, packet]
+        region: [beijing, san_francisco]
+        schemes: [llm_guided_drl transformer_drl, es_priority, random, cluster_rr max_aoi bd_greedy]
+        include:
+          - experiment: profiles
+            region: beijing
+            schemes: profile_uniform profile_random profile_shuffled profile_optimized
+          - experiment: profiles
+            region: san_francisco
+            schemes: profile_uniform profile_random profile_shuffled profile_optimized
+          - experiment: regions
+            region: porto
+            schemes: llm_guided_drl transformer_drl es_priority cluster_rr max_aoi bd_greedy random
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - if: contains(matrix.schemes, 'drl') || matrix.experiment == 'profiles'
+        run: python scripts/download_policies.py ${{ matrix.experiment == 'threshold' && 'default' || matrix.experiment == 'packet' && 'default' || matrix.experiment }}
+      - run: python scripts/evaluate.py ${{ matrix.experiment }} --regions ${{ matrix.region }} --schemes ${{ matrix.schemes }} --jobs 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.experiment }} ${{ matrix.region }} ${{ matrix.schemes }}
+          path: results/reproduced/metrics.csv
+
+  compare:
+    needs: evaluate
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get install -y fonts-liberation
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: mkdir -p results/reproduced && awk 'FNR > 1 || NR == 1' parts/*/metrics.csv > results/reproduced/metrics.csv
+      - run: python scripts/compare_results.py
+      - run: python scripts/print_tables.py --results results/reproduced
+      - run: python scripts/download_policies.py regions
+      - run: python scripts/record_trajectories.py
+      - run: python scripts/plot_figures.py fleet threshold packet trajectories --results results/reproduced --output results/reproduced/figures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproduced results and figures
+          path: results/reproduced
+
+  train:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python scripts/train.py llm_guided_drl beijing --steps 100000 --workers 3 --worker-cpus 1 --learner-cpus 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short training
+          path: runs

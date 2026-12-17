@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "region": "beijing",
+    "num_uavs": 3,
+    "aoi_threshold": 100.0,
+    "packet_size": 1.0,
+    "num_slots": 240,
+    "slot_duration": 20.0,
+    "grid_scale": 100.0,
+    "uav_speed": 20.0,
+    "uav_altitude": 100.0,
+    "uav_energy": 719280.0,
+    "short_displacement": 1.5,
+    "collection_radius": 500.0,
+    "min_rate": 0.05,
+    "bandwidth": 0.2,
+    "max_served_pois": 10,
+    "max_packets_per_poi": 50,
+    "num_observed_pois": 16,
+    "uav_visibility": 500.0,
+    "reward_collection": 0.001,
+    "reward_age": 0.25,
+    "reward_violation": 0.75,
+    "reward_violation_count": 0.5,
+    "reward_difference": 0.2
+  },
+  "guidance": {
+    "enabled": true,
+    "profile_file": "profiles/reference_profiles.json",
+    "profile": "shuffled_{seed}",
+    "bias_weight": 6.0,
+    "loss_weight": 0.08,
+    "loss_temperature": 0.35,
+    "loss_gate": 0.03,
+    "anneal_start": 0.1,
+    "anneal_end": 0.4,
+    "anneal_final": 0.0
+  },
+  "training": {
+    "seed": 2026,
+    "total_steps": 4000000,
+    "num_workers": 4,
+    "envs_per_worker": 4,
+    "rollouts_per_update": 4,
+    "rollout_queue_size": 8,
+    "rollout_length": 20,
+    "num_layers": 2,
+    "gate_bias": 2.0,
+    "discount": 0.99,
+    "reward_scale": 0.1,
+    "max_grad_norm": 0.35,
+    "learning_rate": [
+      0.00035,
+      5e-05,
+      0.1,
+      0.8
+    ],
+    "entropy_weight": [
+      0.01,
+      0.001,
+      0.1,
+      0.65
+    ],
+    "exploration_weight": [
+      0.2,
+      0.02,
+      0.05,
+      0.45
+    ],
+    "validation_interval": 25000,
+    "validation_seed": 4096,
+    "learner_cpus": 2,
+    "worker_cpus": 2
+  }
+}

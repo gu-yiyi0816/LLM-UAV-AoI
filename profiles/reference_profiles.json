@@ -1,0 +1,69 @@
+{
+  "description": "Reference profiles of the profile comparison: equal weights, uniform random draws in [0.1, 5] (one per training run), random reassignments of the weights of the LLM-generated profile (one per training run), and the weights found by the search of scripts/search_profile.py, which are also the weights of ES-Priority",
+  "profiles": {
+    "uniform": {
+      "urgency_weight": 1.0,
+      "over_threshold_weight": 1.0,
+      "backlog_weight": 1.0,
+      "distance_weight": 1.0,
+      "collect_weight": 1.0,
+      "energy_distance_weight": 1.0
+    },
+    "random_2026": {
+      "urgency_weight": 1.175,
+      "over_threshold_weight": 2.124,
+      "backlog_weight": 4.886,
+      "distance_weight": 2.449,
+      "collect_weight": 0.536,
+      "energy_distance_weight": 4.939
+    },
+    "random_2027": {
+      "urgency_weight": 4.028,
+      "over_threshold_weight": 4.529,
+      "backlog_weight": 3.925,
+      "distance_weight": 2.716,
+      "collect_weight": 4.387,
+      "energy_distance_weight": 0.639
+    },
+    "random_2028": {
+      "urgency_weight": 0.514,
+      "over_threshold_weight": 0.958,
+      "backlog_weight": 3.44,
+      "distance_weight": 3.027,
+      "collect_weight": 1.388,
+      "energy_distance_weight": 1.74
+    },
+    "shuffled_2026": {
+      "urgency_weight": 3.0,
+      "over_threshold_weight": 2.0,
+      "backlog_weight": 0.5,
+      "distance_weight": 1.0,
+      "collect_weight": 1.0,
+      "energy_distance_weight": 1.5
+    },
+    "shuffled_2027": {
+      "urgency_weight": 1.0,
+      "over_threshold_weight": 1.5,
+      "backlog_weight": 0.5,
+      "distance_weight": 2.0,
+      "collect_weight": 3.0,
+      "energy_distance_weight": 1.0
+    },
+    "shuffled_2028": {
+      "urgency_weight": 0.5,
+      "over_threshold_weight": 1.0,
+      "backlog_weight": 2.0,
+      "distance_weight": 3.0,
+      "collect_weight": 1.5,
+      "energy_distance_weight": 1.0
+    },
+    "optimized": {
+      "urgency_weight": 3.116,
+      "over_threshold_weight": 4.178,
+      "backlog_weight": 5.0,
+      "distance_weight": 1.146,
+      "collect_weight": 0.36,
+      "energy_distance_weight": 4.081
+    }
+  }
+}

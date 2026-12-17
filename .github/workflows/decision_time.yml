@@ -1,0 +1,30 @@
+# Measures the computation time of one decision of every scheme (Table V) on five machines. Started by hand from the
+# Actions page.
+name: Measure the decision time
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python scripts/download_policies.py regions
+      - run: lscpu
+      - run: python scripts/measure_time.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decision time on machine ${{ matrix.machine }}
+          path: results/reproduced/decision_time.csv
